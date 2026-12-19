@@ -1,0 +1,14 @@
+// Preserve the existing sandbox, login item and system extension across the rename.
+MACCAM_IDENTIFIER = com.shifthackz.MacCam
+ARCHS = arm64
+MACOSX_DEPLOYMENT_TARGET = 15.0
+SDKROOT = macosx
+ALWAYS_SEARCH_USER_PATHS = NO
+COPY_PHASE_STRIP = NO
+SWIFT_VERSION = 5.0
+CODE_SIGN_STYLE = Automatic
+ENABLE_HARDENED_RUNTIME = YES
+ENABLE_APP_SANDBOX = YES
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 7
+#include? "Local.xcconfig"
