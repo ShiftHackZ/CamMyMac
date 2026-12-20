@@ -41,9 +41,10 @@ final class Compositor {
         pool = buffers
     }
 
-    func compose(camera: CVPixelBuffer, background: CIImage, isMirrored: Bool, time: CMTime) throws
-        -> CMSampleBuffer?
-    {
+    func compose(
+        camera: CVPixelBuffer, background: CIImage, isForegroundMirrored: Bool,
+        isBackgroundMirrored: Bool, time: CMTime
+    ) throws -> CMSampleBuffer? {
         var result: CVPixelBuffer?
         guard CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(nil, pool, limit, &result) == kCVReturnSuccess,
             let result
@@ -58,10 +59,12 @@ final class Compositor {
         refine.smallImage = stabilizer.apply(to: confidence, camera: person, time: time, context: context)
         guard let mask = refine.outputImage else { return nil }
         // Keep the history in sensor coordinates. Flip the aligned foreground and mask together.
-        let orientation: CGImagePropertyOrientation = isMirrored ? .upMirrored : .up
-        blend.inputImage = fill(person).oriented(orientation)
-        blend.maskImage = fill(mask).oriented(orientation)
-        blend.backgroundImage = fill(background).composited(over: CIImage.black.cropped(to: bounds))
+        let foregroundOrientation: CGImagePropertyOrientation = isForegroundMirrored ? .upMirrored : .up
+        let backgroundOrientation: CGImagePropertyOrientation = isBackgroundMirrored ? .upMirrored : .up
+        blend.inputImage = fill(person).oriented(foregroundOrientation)
+        blend.maskImage = fill(mask).oriented(foregroundOrientation)
+        blend.backgroundImage = fill(background).oriented(backgroundOrientation)
+            .composited(over: CIImage.black.cropped(to: bounds))
         guard let image = blend.outputImage else { return nil }
         let destination = CIRenderDestination(pixelBuffer: result)
         destination.colorSpace = CGColorSpace(name: CGColorSpace.sRGB)

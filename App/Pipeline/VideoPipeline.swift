@@ -19,7 +19,8 @@ final class VideoPipeline: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
     private var cameraID: String?
     private var movie: MovieLoop?
     private var still: CIImage?
-    private var isMirrored = false
+    private var isForegroundMirrored = false
+    private var isBackgroundMirrored = false
     private var preparing: Task<Void, Never>?
     private var generation = 0
     private var requestedBackground: UUID?
@@ -40,7 +41,8 @@ final class VideoPipeline: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
     #endif
 
     func update(
-        device: AVCaptureDevice?, background: Background?, isMirrored: Bool = false,
+        device: AVCaptureDevice?, background: Background?,
+        isForegroundMirrored: Bool = false, isBackgroundMirrored: Bool = false,
         preview: AVSampleBufferVideoRenderer?,
         destination: Destination?
     ) {
@@ -51,7 +53,8 @@ final class VideoPipeline: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
                 return
             }
             if self.cameraID != device.uniqueID { self.stop() }
-            self.isMirrored = isMirrored
+            self.isForegroundMirrored = isForegroundMirrored
+            self.isBackgroundMirrored = isBackgroundMirrored
             if self.preview !== preview {
                 self.preview?.flush(removingDisplayedImage: true)
                 self.preview = preview
@@ -176,7 +179,8 @@ final class VideoPipeline: NSObject, AVCaptureVideoDataOutputSampleBufferDelegat
         do {
             guard let frame = try still ?? movie?.frame(),
                 let rendered = try compositor.compose(
-                    camera: image, background: frame, isMirrored: isMirrored, time: time)
+                    camera: image, background: frame, isForegroundMirrored: isForegroundMirrored,
+                    isBackgroundMirrored: isBackgroundMirrored, time: time)
             else { return }
             assert(output != nil || preview != nil)
             let didSend = output?.send(rendered) ?? false

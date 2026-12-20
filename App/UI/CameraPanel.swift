@@ -35,8 +35,10 @@ struct CameraPanel: View {
             extensionStatus
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 8) {
-                    option("Mirror Video", isOn: $model.isMirrored)
-                        .help("Flip your camera image while keeping the background in place.")
+                    option("Mirror myself", isOn: $model.isForegroundMirrored)
+                        .help("Flip your camera image horizontally.")
+                    option("Mirror background", isOn: $model.isBackgroundMirrored)
+                        .help("Flip the selected photo or video horizontally.")
                     option("Open at Login", isOn: Binding(get: { model.login == .enabled }, set: model.setLogin))
                 }
                 Spacer()
