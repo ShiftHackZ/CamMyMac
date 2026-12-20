@@ -29,9 +29,15 @@ final class CameraModel: ObservableObject {
     @Published private(set) var backgrounds: [Background] = [.horizon]
     @Published private(set) var isImporting = false
     @Published var message: String?
-    @Published var isMirrored = UserDefaults.standard.bool(forKey: "isMirrored") {
+    @Published var isForegroundMirrored = UserDefaults.standard.bool(forKey: "isMirrored") {
         didSet {
-            defaults.set(isMirrored, forKey: "isMirrored")
+            defaults.set(isForegroundMirrored, forKey: "isMirrored")
+            update()
+        }
+    }
+    @Published var isBackgroundMirrored = UserDefaults.standard.bool(forKey: "isBackgroundMirrored") {
+        didSet {
+            defaults.set(isBackgroundMirrored, forKey: "isBackgroundMirrored")
             update()
         }
     }
@@ -167,7 +173,8 @@ final class CameraModel: ObservableObject {
         let canRun = permission == .authorized && isSessionActive && !isSleeping
         if !canRun || (!isPreviewOpen && destination == nil) { retry?.cancel() }
         pipeline.update(
-            device: canRun ? camera : nil, background: selected, isMirrored: isMirrored,
+            device: canRun ? camera : nil, background: selected,
+            isForegroundMirrored: isForegroundMirrored, isBackgroundMirrored: isBackgroundMirrored,
             preview: isPreviewOpen ? layer.sampleBufferRenderer : nil, destination: destination)
     }
 

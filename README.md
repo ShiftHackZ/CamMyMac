@@ -39,7 +39,7 @@ Leave CamMyMac running. Closing the panel keeps an active call going. When the p
 
 Start with Horizon, a 16-second loop. Click **+** beside **Backgrounds**, drop files onto the open panel or use **Open With → CamMyMac** in Finder. Click a thumbnail to switch scenes. The checkmark shows which one is active.
 
-CamMyMac copies imports into its sandbox and remembers your camera, library, selected background and mirror setting. Right-click a thumbnail and choose **Remove Background** to delete that copy. Your original stays where it was. Horizon is always available.
+CamMyMac copies imports into its sandbox and remembers your camera, library, selected background and mirror settings. Right-click a thumbnail and choose **Remove Background** to delete that copy. Your original stays where it was. Horizon is always available.
 
 ### Background formats
 
@@ -55,7 +55,7 @@ Support depends on the decoders installed on your Mac. Files must be local, read
 - **Background replacement can reveal part of your room.** Hair and fast movement can flicker, especially in low light. An object you hold up may disappear. Check the preview before sharing anything sensitive.
 - **One output format:** 1920 × 1080 at a target of 30 fps. Hardware load can cause dropped frames. The receiving app decides what resolution and frame rate other people see. Some apps or managed Macs restrict virtual cameras.
 - **Camera availability:** If your chosen camera disconnects, CamMyMac keeps the selection and stops sending new frames. A client may hold its last frame. Select another camera or reconnect the original.
-- **Mirroring:** **Mirror Video** changes the foreground in the outgoing stream. A meeting app can also flip its entire self-preview.
+- **Mirroring:** **Mirror myself** and **Mirror background** independently flip your camera image and the selected photo or video in the outgoing stream. Meeting apps can also flip their entire self-preview without changing what others see.
 
 ## Troubleshooting
 
