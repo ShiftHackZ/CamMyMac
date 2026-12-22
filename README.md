@@ -6,7 +6,7 @@ Use a photo or a looping video as your webcam background across meeting apps. Pi
 
 **Apple Silicon · macOS 15 or later · 1080p at up to 30 fps · [GPLv3](LICENSE)**
 
-[Install](#install) · [Background formats](#background-formats) · [Limitations](#limitations) · [Build from source](#build-with-xcode) · [Uninstall](#uninstall)
+[Video Demo](#video-demo) · [Install](#install) · [Background formats](#background-formats) · [Limitations](#limitations) · [Build from source](#build-with-xcode) · [Uninstall](#uninstall)
 
 ## Why CamMyMac?
 
@@ -16,6 +16,12 @@ We built CamMyMac at **Moroz Inc.** to use the same animated backdrop in meeting
 - **Keep lettering readable.** Mirror your camera image while leaving logos and text in the background facing the right way.
 - **Skip the production setup.** For a single camera and backdrop, you can work entirely from the menu bar. A full video mixer is a better fit for multiple layers, transitions or audio routing.
 - **Work locally.** CamMyMac uses Apple's Vision, Metal and Core Image frameworks. It has no network access, account, analytics, microphone input or recording feature. The receiving app can still transmit or record the result.
+
+## Video Demo
+
+[![Watch the CamMyMac demo on YouTube](https://i.ytimg.com/vi/PRzdodjVFYc/maxresdefault.jpg)](https://www.youtube.com/watch?v=PRzdodjVFYc)
+
+[I Built a Free Virtual Camera for Zoom and Teams on Mac](https://www.youtube.com/watch?v=PRzdodjVFYc) · ShiftHackZ on YouTube
 
 ## Screenshots
 
